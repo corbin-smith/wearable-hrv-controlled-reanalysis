@@ -12,6 +12,7 @@ Download:
 - `accelerometer_anonymized_data.zip`
 - `patient_data_summary.csv`
 - `control_data_summary.csv`
+- `PANSS.csv`
 
 Unzip and arrange:
 
@@ -21,6 +22,7 @@ Psychiatric ECGs/      treatment_N.csv    R-R files of patients
 Accelerometer ECGs/    all accelerometer files
 patient_data_summary.csv
 control_data_summary.csv
+PANSS.csv
 ```
 
 Subject numbers are not consecutive. That is expected.

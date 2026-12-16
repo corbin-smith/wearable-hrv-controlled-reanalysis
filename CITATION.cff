@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0009-1721-8640"
     email: "corbinedwardsmith@gmail.com"
     affiliation: "Independent researcher"
-version: "2.1.0"
-date-released: "2026-11-12"
+version: "2.2.0"
+date-released: "2026-12-15"
 doi: "10.5281/zenodo.21794970"
 license: MIT
 repository-code: "https://github.com/corbin-smith/wearable-hrv-controlled-reanalysis"

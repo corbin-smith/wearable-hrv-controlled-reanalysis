@@ -24,6 +24,7 @@ P = {
     "gcs":          os.path.join(CMP, "group_comparison_stats.csv"),
     "hr":           os.path.join(CMP, "HR_Adjusted_Comparison.csv"),
     "hrboot":       os.path.join(CMP, "HR_Adjusted_Bootstrap.csv"),
+    "prho":         os.path.join(CMP, "Primary_Rho.csv"),
     "beattime":     os.path.join(CMP, "Requantization_BeatTime.csv"),
     "changes":      os.path.join(CMP, "Estimator_Paired_Changes.csv"),
     "rc_mf":        os.path.join("outputs", "recording_conditions", "Movement_Free_HR_Adjusted.csv"),
@@ -498,7 +499,7 @@ def table1(D):
     rows.append(dict(Characteristic="Participants, n", Controls=len(H), Patients=len(Pt),
                      MIT_BIH=len(M), Comparison="", Source="ecg_results_*.csv"))
     rows.append(dict(Characteristic="Age, years, mean (SD)", Controls=ah, Patients=ap, MIT_BIH=am,
-                     Comparison=f"r = {fmt_r(float(dm.loc['Age', 'r_effect']))}, {p_is(float(dm.loc['Age', 'p_value']))}",
+                     Comparison=f"Mann–Whitney {p_is(float(dm.loc['Age', 'p_value']))}",
                      Source="ecg_results_*.csv; Demographic_Matching.csv"))
     rows.append(dict(Characteristic="Age range, years", Controls=rh, Patients=rp, MIT_BIH=rm,
                      Comparison="", Source="ecg_results_*.csv"))
@@ -527,7 +528,7 @@ def table1(D):
     df = pd.DataFrame(rows).rename(columns={"MIT_BIH": "MIT-BIH reference"})
     write_table(df, "Table1_Participants", "Table 1. Participants.",
                 "HRV-ACC controls and patients come from one dataset, recorded with the same device. "
-                "Comparison columns: rank-biserial r for age (positive = older patients), Fisher's exact test "
+                "Comparison column: Mann–Whitney test for age, Fisher's exact test "
                 "for sex. Diagnoses, medication and substance-use codes are as recorded in the dataset's "
                 "metadata (ICD-10 F20, F31 and F1x). The medication field records quetiapine only: patients "
                 "without it were receiving other medication, which the dataset does not list. MIT-BIH recordings are used only as a second control "
@@ -539,7 +540,13 @@ def table2(D):
     g = D["gcs"].rename(columns={D["gcs"].columns[0]: "Label"})
     g = g[g["FDR_Family"] == "primary"].copy()
     assert len(g) == 21, "primary family is not 21 measures"
-    g = g.iloc[np.argsort(-g["r_effect"].abs().values, kind="stable")]
+    pr = D["prho"].set_index("Label")
+    assert sorted(pr.index) == sorted(g["Label"]), "Primary_Rho.csv does not list the 21 primary measures"
+    assert float((pr.loc[g["Label"], "r_rank_biserial"].values - g["r_effect"].values).__abs__().max()) < 1e-6, \
+        "Primary_Rho.csv was not computed from these results"
+    for c in ("rho", "rho_CI_low", "rho_CI_high"):
+        g[c] = pr.loc[g["Label"], c].values
+    g = g.iloc[np.argsort(-g["rho"].abs().values, kind="stable")]
 
     def pct(row):
         if not np.isfinite(row["Pct_Diff"]):
@@ -555,16 +562,17 @@ def table2(D):
         "Controls, median (IQR)": [f"{num(m)} ({num(i)})" for m, i in zip(g["Healthy_Median"], g["Healthy_IQR"])],
         "Patients, median (IQR)": [f"{num(m)} ({num(i)})" for m, i in zip(g["Psych_Median"], g["Psych_IQR"])],
         "Median difference": [pct(r) for _, r in g.iterrows()],
-        "r [95% CI]": [f"{fmt_r(r)} [{fmt_r(lo)}, {fmt_r(hi)}]"
-                       for r, lo, hi in zip(g["r_effect"], g["r_CI_low"], g["r_CI_high"])],
+        "ρ with group [95% CI]": [f"{fmt_r(r)} [{fmt_r(lo)}, {fmt_r(hi)}]"
+                                  for r, lo, hi in zip(g["rho"], g["rho_CI_low"], g["rho_CI_high"])],
         "p (adjusted)": [fmt_p(p) for p in g["p_adj"]],
-        "Statistic": "rank-biserial r",
-        "Source": "group_comparison_stats.csv",
+        "Statistic": "Spearman ρ",
+        "Source": "group_comparison_stats.csv; Primary_Rho.csv",
     })
     n_sig = int((g["Significant"].astype(str) == "True").sum())
     write_table(out, "Table2_Primary", "Table 2. The 21 primary measures, unadjusted.",
                 f"{n_sig} of 21 differ after Benjamini–Hochberg correction within the primary family. "
-                "r is the rank-biserial correlation (positive = higher in patients) with a bootstrap 95% CI. "
+                "ρ is the Spearman correlation of the measure with group (positive = higher in patients) with a "
+                "bootstrap 95% CI; p is from the Mann–Whitney test, adjusted within the family. "
                 "The pNN50 percentage difference is not reported because pNN50 is floor-limited in patients. "
                 "SD1 is RMSSD/√2, SD2 is determined by SDNN and SD1, and mean NN and mean heart rate are "
                 "near-reciprocals, so these are not independent tests.")
