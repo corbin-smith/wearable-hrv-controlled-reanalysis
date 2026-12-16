@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.2.0 (December 2026)
+
+Added, for revision 1 of the manuscript:
+
+- `effect_sizes_rho.py`: Spearman correlation with group, with bootstrap intervals, for the 21 primary measures and the 128 Hz experiment. Writes `Primary_Rho.csv` and `Requantization_BeatTime_Rho.csv`.
+- `panss_heart_rate.py`: RMSSD against PANSS general psychopathology in the 30 patients, with and without mean heart rate held constant. Writes `PANSS_HeartRate.csv` and `PANSS_HeartRate_Family.csv`.
+- `PANSS_ANALYSIS_PLAN_2026-12-14.md`: the plan for that analysis, written before the scores were obtained, and a record of how it was carried out.
+
+Changed:
+
+- `exhibits_v12.py`: Table 2 reports the Spearman correlation with group in place of the rank-biserial correlation. Table 1 gives the test and p value for age, without an effect size.
+- `download_data.py` and `DATA_SETUP.md` list `PANSS.csv`.
+
+Earlier results are unchanged.
+
 ## 2.1.0 (November 2026)
 
 Changed:

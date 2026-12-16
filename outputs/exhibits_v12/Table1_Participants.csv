@@ -1,6 +1,6 @@
 ﻿Characteristic,Controls,Patients,MIT-BIH reference,Comparison,Source
 "Participants, n",30,30,18,,ecg_results_*.csv
-"Age, years, mean (SD)",43.2 (14.1),41.4 (13.1),34.3 (8.4),"r = −0.050, p = 0.745",ecg_results_*.csv; Demographic_Matching.csv
+"Age, years, mean (SD)",43.2 (14.1),41.4 (13.1),34.3 (8.4),Mann–Whitney p = 0.745,ecg_results_*.csv; Demographic_Matching.csv
 "Age range, years",24–69,20–69,20–50,,ecg_results_*.csv
 "Female, n / N",17 / 30,16 / 30,13 / 18,Fisher p = 1.000,ecg_results_*.csv; Demographic_Matching.csv
 "Schizophrenia (F20), n",,23,,,Patient_Cohort_Description.csv

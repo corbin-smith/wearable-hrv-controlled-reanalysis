@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21794970.svg)](https://doi.org/10.5281/zenodo.21794970)
 
-Code and results for the manuscript *Heart rate or complexity? A controlled reanalysis of wearable heart rate variability in medicated inpatients with schizophrenia or bipolar disorder* (Corbin Smith).
+Code and results for the manuscript *Wearable heart rate variability in medicated inpatients with schizophrenia or bipolar disorder: a controlled reanalysis against heart rate, resolution and estimator choice* (Corbin Smith and Emaun Tahamtani Omran), first submitted as *Heart rate or complexity? A controlled reanalysis of wearable heart rate variability in medicated inpatients with schizophrenia or bipolar disorder*.
 
 Data: the HRV-ACC dataset (30 inpatients, 30 controls, Polar H10) and 18 MIT-BIH Normal Sinus Rhythm records.
 
@@ -23,6 +23,8 @@ Data: the HRV-ACC dataset (30 inpatients, 30 controls, Polar H10) and 18 MIT-BIH
 | `estimator_changes.py` | Effect of estimator settings. |
 | `recording_conditions.py` | Movement by minute and alternative windows. |
 | `requantization_beat_time.py` | 128 Hz resolution experiment. |
+| `effect_sizes_rho.py` | Spearman correlation with group for the primary measures and the 128 Hz experiment. |
+| `panss_heart_rate.py` | RMSSD and PANSS scores, with heart rate held constant. Plan: `PANSS_ANALYSIS_PLAN_2026-12-14.md`. |
 | `exhibits_v12.py`, `figures.py` | Tables and figures. |
 | `validate_outputs.py` | Consistency checks. |
 | `download_data.py` | Downloads the MIT-BIH records. |
@@ -83,6 +85,8 @@ Run from the repository folder, in this order.
    python estimator_changes.py
    python recording_conditions.py
    python requantization_beat_time.py --run
+   python effect_sizes_rho.py --run
+   python panss_heart_rate.py --run
    python exhibits_v12.py --selftest
    python exhibits_v12.py
    python figures.py
